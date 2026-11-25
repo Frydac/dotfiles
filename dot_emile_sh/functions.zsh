@@ -26,9 +26,29 @@ function adb_exo_log_lnav() {
     fi
 }
 
-function adb_exo_log() {
+function adb_exo_log_atp() {
     package='androidx.media3.demo.main'
     test_name='androidx.media3.demo.main.log'
+
+    app_pid=$(adb shell pidof -s "$package" | tr -d '\r')
+    log_file="${test_name}_$(date +%Y-%m-%d_%H-%M-%S).log"
+
+    if [ -z "$app_pid" ]; then
+        echo "Open the app first, then run this again."
+    else
+        echo "Recording to $log_file — press Ctrl+C when finished."
+        adb logcat --pid="$app_pid" -T 1 -v threadtime -v color '*:V' |
+            tee >(sed -u 's/\x1B\[[0-9;]*m//g' > "$log_file")
+    #     adb logcat --pid="$app_pid" -T 1 -v threadtime '*:V' |
+    #         tee "$log_file" |
+    #         lnav
+    fi
+}
+
+# Artist Connection Connect Receiver app
+function adb_exo_log_acr() {
+    package='androidx.media3.demo.acconnect.receiver'
+    test_name='androidx.media3.demo.acconnect.receiver.log'
 
     app_pid=$(adb shell pidof -s "$package" | tr -d '\r')
     log_file="${test_name}_$(date +%Y-%m-%d_%H-%M-%S).log"
