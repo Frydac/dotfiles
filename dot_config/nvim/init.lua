@@ -11,3 +11,4 @@ require('user.change_cwd')
 
 require('user.find_where_included')
 require('user.diagnostics')
+require('user.review').setup()

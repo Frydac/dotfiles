@@ -99,7 +99,7 @@ console:
   # For example, set 'STARSHIP_SHELL=rovo dev starship prompt' to use Starship.
   customCommandPrompt: null
   # Color theme for syntax highlighting, background color, etc.
-  theme: textual-light (bg)
+  theme: textual-dark (bg)
   # Maximum width of the console output in characters, or 'fill' to fill the
   # terminal width
   maxOutputWidth: 120
@@ -202,13 +202,11 @@ toolPermissions:
       permission: allow
     - command: ^git\s+remote\s+(-v|show)(\s.*)?$
       permission: allow
-    - command: ^(done|then|else|fi|esac)$
+    - command: ^(do|done|then|else|fi|esac)$
       permission: allow
-    - command: do(\s.*)?
+    - command: ^(then|else|do)\s+(echo|printf|cat|ls|test|grep|rg)(\s.*)?$
       permission: allow
     - command: if(\s.*)?
-      permission: allow
-    - command: then(\s.*)?
       permission: allow
     - command: ^set\s+-[eux]+$
       permission: allow
@@ -226,17 +224,15 @@ toolPermissions:
       permission: allow
     - command: ^for\s[\s\S]*$
       permission: allow
+    - command: ^cd(\s.*)?$
+      permission: allow
+    - command: ^cat\s[\s\S]*$
+      permission: allow
     - command: sed(\s.*)?
       permission: allow
     - command: nl(\s.*)?
       permission: allow
     - command: clang-format(\s.*)?
-      permission: allow
-    - command: bash(\s.*)?
-      permission: allow
-    - command: acli(\s.*)?
-      permission: allow
-    - command: core/build/cache/cook/gcc-x64-abi_elf-native_true-release-gstreamer_1-webkit_41-9a9fee85/cli.bb8(\s.*)?
       permission: allow
     - command: unzip(\s.*)?
       permission: allow
@@ -250,8 +246,7 @@ toolPermissions:
       permission: allow
     - command: g++(\s.*)?
       permission: allow
-    - command: ./gradlew :lib-auro:externalNativeBuildDebug --console=plain > tmp_rovodev_sdk_build.log
-        2>&1
+    - command: ^(\./)?gradlew(\s.*)?$
       permission: allow
     - command: exit(\s.*)?
       permission: allow
@@ -309,6 +304,18 @@ toolPermissions:
       permission: allow
     - command: unset(\s.*)?
       permission: allow
+    - command: c++filt(\s.*)?
+      permission: allow
+    - command: ocr(\s.*)?
+      permission: allow
+    - command: trap(\s.*)?
+      permission: allow
+    - command: pdftotext(\s.*)?
+      permission: allow
+    - command: set(\s.*)?
+      permission: allow
+    - command: adb(\s.*)?
+      permission: allow
     # Run bash commands in a sandboxed environment - currently available for
     # MacOS and Linux only. Enabling this option for Windows will prevent the
     # agent from running powershell commands.
@@ -352,10 +359,12 @@ eventHooks:
   logFile: /home/emile/.rovodev/event_hooks.log
   events:
   - name: on_complete
+    handlesSessionTranscriptUpload: false
     commands:
     - command: "notify-send --app-name='Rovo Dev' 'Rovo Dev' 'Agent turn finished\
         \ \u2014 check the terminal'"
   - name: on_tool_permission
+    handlesSessionTranscriptUpload: false
     commands:
     - command: notify-send --app-name='Rovo Dev' --urgency=critical 'Rovo Dev' 'Your
         approval is needed in the terminal'
