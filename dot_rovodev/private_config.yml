@@ -206,6 +206,8 @@ toolPermissions:
       permission: allow
     - command: ^(then|else|do)\s+(echo|printf|cat|ls|test|grep|rg)(\s.*)?$
       permission: allow
+    - command: ^(then|else|do)\s+(for|while|if)\s[\s\S]*$
+      permission: allow
     - command: if(\s.*)?
       permission: allow
     - command: ^set\s+-[eux]+$
@@ -361,10 +363,8 @@ eventHooks:
   - name: on_complete
     handlesSessionTranscriptUpload: false
     commands:
-    - command: "notify-send --app-name='Rovo Dev' 'Rovo Dev' 'Agent turn finished\
-        \ \u2014 check the terminal'"
+    - command: /home/emile/.rovodev/notify.sh 'Agent turn finished'
   - name: on_tool_permission
     handlesSessionTranscriptUpload: false
     commands:
-    - command: notify-send --app-name='Rovo Dev' --urgency=critical 'Rovo Dev' 'Your
-        approval is needed in the terminal'
+    - command: /home/emile/.rovodev/notify.sh 'Your approval is needed' critical

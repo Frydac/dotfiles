@@ -207,6 +207,8 @@ else
     alias lt='echo "ls -ltFh -> sort by date/time"; ls -ltFh'
 fi
 
+alias lsp='echo "ls -d $PWD/*"; ls -d $PWD/*'
+
 # alias ll='ls -all'
 
 alias f='echo "find . -name"; find . -name'

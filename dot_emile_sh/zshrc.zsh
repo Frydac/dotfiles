@@ -44,6 +44,7 @@ done
 
 # source other files
 files_to_source=(
+   keybinds
    aliases
    functions
    options
@@ -51,6 +52,7 @@ files_to_source=(
    plugins_antidote
    dirs
    path
+   ai_sessions
    # Add new files here
    # extra_config
 )
