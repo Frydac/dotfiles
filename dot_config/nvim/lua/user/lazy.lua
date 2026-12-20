@@ -187,5 +187,20 @@ local options = {
     }
 }
 
+-- The home server holds credentials, so don't load plugins that can send buffers to an AI service.
+if IS_SERVER then
+    local ai_plugins = {
+        ["avante.nvim"] = true,
+        ["ChatGPT.nvim"] = true,
+        ["copilot.lua"] = true,
+        ["gp.nvim"] = true,
+        ["pi.nvim"] = true,
+        ["supermaven-nvim"] = true,
+    }
+    options.defaults = {
+        cond = function(plugin) return not ai_plugins[plugin.name] end,
+    }
+end
+
 bootstrap()
 require("lazy").setup(plugins, options)

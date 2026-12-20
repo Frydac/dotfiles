@@ -20,7 +20,7 @@ rakefile.rb
 .config/xsettingsd
 .config/xsettingsd/**
 {{ else if eq .profile "server" }}
-# Minimal CLI profile; desktop, editor and agent configs are excluded.
+# Minimal CLI profile (shell and nvim); desktop and agent configs are excluded.
 .Xresources
 .Xresources/**
 .gtkrc-2.0
@@ -49,8 +49,6 @@ rakefile.rb
 .config/gtk-4.0/**
 .config/kitty
 .config/kitty/**
-.config/nvim
-.config/nvim/**
 .config/picom
 .config/picom/**
 .config/rofi

@@ -1,8 +1,17 @@
 local myhostname = "wuuut"
 
 local function setup_mason_tool_installer()
+    local server_tools = {
+        "bash-language-server",
+        "json-lsp",
+        "lua-language-server",
+        "yaml-language-server",
+        "shellcheck",
+        "shfmt",
+    }
+
     require("mason-tool-installer").setup({
-        ensure_installed = {
+        ensure_installed = IS_SERVER and server_tools or {
             "bash-language-server",
             "lua-language-server",
             "typescript-language-server",
@@ -168,6 +177,25 @@ local function configure_servers()
         },
     })
 
+    configure_server("yamlls", {
+        settings = {
+            redhat = { telemetry = { enabled = false } },
+            yaml = {
+                -- Home Assistant's custom tags
+                customTags = {
+                    "!secret scalar",
+                    "!env_var scalar",
+                    "!input scalar",
+                    "!include scalar",
+                    "!include_dir_list scalar",
+                    "!include_dir_merge_list scalar",
+                    "!include_dir_named scalar",
+                    "!include_dir_merge_named scalar",
+                },
+            },
+        },
+    })
+
     configure_server("cmake", {
         cmd = { "cmake-language-server" },
         filetypes = { "cmake" },
@@ -202,6 +230,11 @@ local function setup_lsp()
     })
 
     configure_servers()
+    if IS_SERVER then
+        enable_servers({ "bashls", "jsonls", "lua_ls", "yamlls" })
+        return
+    end
+
     require("user.plugins.lsp.jdtls").setup(capabilities)
     enable_servers({
         "solargraph",

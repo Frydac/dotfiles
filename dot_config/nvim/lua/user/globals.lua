@@ -1,3 +1,6 @@
+-- Home server (Surface): lighter LSP set and no AI plugins
+IS_SERVER = vim.fn.hostname() == "emile-surface-7-debian"
+
 IsAvailable = function(module, do_log)
     if do_log == nil then do_log = true end -- explicitely set do_log to false
     local status, mod_mess = pcall(require, module)
