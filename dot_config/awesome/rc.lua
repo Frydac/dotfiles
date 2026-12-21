@@ -494,7 +494,9 @@ local globalkeys = gears.table.join(
     awful.key({ modkey, "Shift" }, "p", toggle_picom,
         { description = "toggle picom (compositor)", group = "awesome" }),
     awful.key({ modkey, }, "b", function() awful.spawn("rofi-bluetooth") end,
-        { description = "open rofi-bluetooth", group = "launcher" }) -- ,
+        { description = "open rofi-bluetooth", group = "launcher" }),
+    awful.key({ modkey, "Shift" }, "s", function() awful.spawn.with_shell("flameshot gui") end,
+        { description = "take a screenshot", group = "launcher" })
     -- awful.key({ modkey, }, "n", function() awful.spawn("kitty -d ~/repos/root-all -e nvim") end,
     --     { description = "open nvim", group = "launcher" })
     -- awful.key({ modkey, }, ";", function() awful.spawn("rofi -show drun") end,
