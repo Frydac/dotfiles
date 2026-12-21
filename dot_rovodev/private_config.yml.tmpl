@@ -14,7 +14,7 @@ agent:
   # Temperature setting for AI model responses (0.0-1.0)
   temperature: 0.3
   # Model ID to use for the agent. See /models command to list available models.
-  modelId: openai-responses-api:gpt-6.1-sol
+  modelId: {{ if eq .profile "work" }}openai-responses-api:gpt-6.1-sol{{ else }}bedrock:anthropic.claude-opus-5-5{{ end }}
   # Maximum model requests in one agent run (one prompt). Guards against runaway
   # loops. The ROVODEV_MAX_REQUESTS_PER_RUN environment variable overrides it.
   maxRequestsPerRun: 5000
@@ -99,7 +99,7 @@ console:
   # For example, set 'STARSHIP_SHELL=rovo dev starship prompt' to use Starship.
   customCommandPrompt: null
   # Color theme for syntax highlighting, background color, etc.
-  theme: textual-dark (bg)
+  theme: {{ if eq .profile "work" }}textual-light{{ else }}textual-dark{{ end }} (bg)
   # Maximum width of the console output in characters, or 'fill' to fill the
   # terminal width
   maxOutputWidth: 120
@@ -146,7 +146,8 @@ mcp:
   # Path to the MCP (Model Context Protocol) configuration file
   mcpConfigPath: /home/emile/.rovodev/mcp.json
   # List of allowed MCP server signatures
-  allowedMcpServers: []
+  allowedMcpServers:
+  - url:http://127.0.0.1:37373/mcp
   # List of globally disabled MCP server signatures
   disabledMcpServers: []
   # List of MCP server signatures the user turned on. Needed only for
@@ -171,6 +172,15 @@ toolPermissions:
     atlassian_docs_search: allow
     get_session_metadata: allow
     rovo_search: allow
+    atlassian_search: allow
+    bm_search: allow
+    bm_read: allow
+    bm_context: allow
+    bm_recent: allow
+    bm_list: allow
+    bm_find: allow
+    bm_project_list: allow
+    bm_man: allow
   bash:
     # Default permission for bash commands not explicitly listed
     default: ask
@@ -318,6 +328,18 @@ toolPermissions:
       permission: allow
     - command: adb(\s.*)?
       permission: allow
+    - command: awk(\s.*)?
+      permission: allow
+    - command: clang++(\s.*)?
+      permission: allow
+    - command: nvim(\s.*)?
+      permission: allow
+    - command: break(\s.*)?
+      permission: allow
+    - command: '}'
+      permission: allow
+    - command: readelf(\s.*)?
+      permission: allow
     # Run bash commands in a sandboxed environment - currently available for
     # MacOS and Linux only. Enabling this option for Windows will prevent the
     # agent from running powershell commands.
@@ -332,11 +354,15 @@ toolPermissions:
   # workspace
   allowedExternalPaths:
   - /home/emile/repos/root-all
-  - /home/emile/notes
   - /home/emile/.rovodev/config.yml
   - /home/emile/repos/cts-all
-  - /home/emile/repos/root-all-cpy
   - /home/emile/repos/androidx-media
+  - /home/emile/repos/Rk2118/rk_master
+  - /home/emile/logs
+  - /home/emile/repos/root-all-cpy
+  - /home/emile/notes
+  - /home/emile/.emile_sh
+  - /home/emile/.local/share/chezmoi
 
 announcementTracking:
   announcementViewCounts: {}
