@@ -47,7 +47,9 @@ RULES = """\
 - Other files go next to it as needed: `experiments.md`, `docs/`, `diagrams/`, `logs/`.
 - No big files (over about 20 MB), builds or recordings. Large files used on both PCs go in `~/bulk/sync/SLUG`
   (synced between the main PC and the work PC only, no backup); finished ones in `~/bulk/keep/SLUG` (not synced),
-  with `kb keep SLUG`. Scratch work stays in `~/temp`. Write in the README where the large files are.
+  with `kb keep SLUG`. Write in the README where the large files are.
+- `~/temp` is disposable scratch: not synced, not backed up, may be deleted. Copy anything worth keeping into the
+  project. If a referenced `~/temp` folder is gone, remove the reference.
 - When a project ends: move lasting lessons to a page in `topics/`, set `status: done`, and ask the user whether its
   large files can stop syncing (`kb keep SLUG`).
 
