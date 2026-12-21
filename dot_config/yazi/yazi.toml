@@ -8,3 +8,8 @@
      { url = "*.wav", use = ["wv", "play"] },
    ]
 
+
+[plugin]
+previewers = [
+  { url = "*.wav", run = "wav-info" },
+]
