@@ -26,7 +26,9 @@
     ],
     "additionalDirectories": [
       "/tmp",
-      "/home/emile/temp"
+      "/home/emile/temp",
+      "/home/emile/notes",
+      "/home/emile/.local/share/chezmoi"
     ]
   },
   "hooks": {

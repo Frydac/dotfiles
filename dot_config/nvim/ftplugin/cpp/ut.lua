@@ -19,6 +19,48 @@ local function get_submodule(rfile)
     return submodule_dir
 end
 
+-- Returns the module name of the first `Module("<name>")` found in the nearest recipes.chai,
+-- walking up from dir until (and including) root_dir. Returns nil when none is found, or when
+-- the nearest module name is not a plain string literal (e.g. contains `${...}` interpolation).
+local function find_recipe_module(dir, root_dir)
+    dir = vim.fs.normalize(dir)
+    root_dir = vim.fs.normalize(root_dir)
+    while dir and #dir >= #root_dir do
+        local recipe = dir .. "/recipes.chai"
+        if vim.fn.filereadable(recipe) == 1 then
+            local content = table.concat(vim.fn.readfile(recipe), "\n")
+            local name = content:match([[Module%("([^"]+)"%)]])
+            if name then
+                if name:find("${", 1, true) then
+                    print("Module name in " .. recipe .. " is computed ('" .. name .. "'), falling back to path")
+                    return nil
+                end
+                return name
+            elseif content:find("Module%(") then
+                print("Module name in " .. recipe .. " is not a string literal, falling back to path")
+                return nil
+            end
+        end
+        local parent = vim.fs.dirname(dir)
+        if parent == dir then break end
+        dir = parent
+    end
+    return nil
+end
+
+local function get_module_name(rfile)
+    local root_dir = find_last_ancestor_with_git(rfile.parent)
+    if root_dir then
+        local name = find_recipe_module(rfile.parent, root_dir)
+        if name then
+            L("module from recipe: ", name)
+            return name .. "/"
+        end
+    end
+    -- fallback: module name follows the path convention relative to the outermost git repo
+    return get_submodule(rfile)
+end
+
 local function get_version(rfile)
     -- find substring "/v<nr>/" and remove the first slash
     print("rfile.namespace: " .. rfile.namespace)
@@ -45,7 +87,7 @@ local function get_access(rfile)
 end
 
 local function get_module_uri(rfile)
-    local subm_dir = get_submodule(rfile)
+    local subm_dir = get_module_name(rfile)
     local version = get_version(rfile)
     local access = get_access(rfile)
     local uri = subm_dir .. version .. access
