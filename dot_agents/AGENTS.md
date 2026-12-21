@@ -35,3 +35,20 @@ a git repo). Whenever you create or change a config/dotfile in my home dir
   with my dotfiles, add it with `chezmoi add` and say so. If unsure, ask.
 - Never pull in secrets (auth tokens, credentials, history, caches, session data).
 - Don't commit or push the chezmoi repo unless I ask.
+
+# Knowledge base
+
+If `/home/emile/kb/index.md` exists, it is my shared knowledge base: projects (one folder per story or larger work item) and
+lasting knowledge, for work, my own software and personal matters. All agents on my machines use it.
+
+- At the start of a task that is more than a quick question or small edit, read `index.md` (it has the rules) and look for
+  related projects, topics and old notes, also finished ones. Search by meaning when the Basic Memory tools are available
+  (MCP server `basic-memory`: `bm_search`, default hybrid mode, `all_projects: true`; its projects `kb-home`, `kb-work`,
+  `kb-open` are the folders `/home/emile/kb/home`, `.../work`, `.../open`, and `notes` is `/home/emile/notes`); otherwise
+  `basic-memory grep --semantic "question" --project NAME`, or `kb search words...` for exact words.
+- Before starting something new, tell me if a similar project exists and ask whether to continue there. Otherwise create one with
+  `kb new AREA SLUG "Title"`, if the work is large enough to be worth keeping.
+- While working, keep the project's `README.md` current (status, decisions, what was learned), and run `kb index` afterwards.
+  Use this instead of your own private memory for lasting facts.
+- Documentation that belongs to the code stays in its repo.
+- It is private: never copy its contents into public repos (including my dotfiles), and don't copy between its areas.
