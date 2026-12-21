@@ -16,9 +16,14 @@ vim.cmd [[ autocmd cmds WinEnter * if &previewwindow | setlocal wrap | endif ]]
 -- TODO: only do this when wide enough
 vim.cmd [[ autocmd cmds FileType help wincmd L ]]
 
--- Set spell checking on for certain filetypes
--- TODO: maybe not?
-vim.cmd [[ autocmd cmds FileType markdown setlocal spell ]]
+-- Spell check on by default, but disable in certain contexts
+vim.api.nvim_create_autocmd('FileType', {
+    group = 'cmds',
+    pattern = 'markdown',
+    callback = function()
+        vim.opt_local.spell = vim.w['textDocument/hover'] == nil
+    end,
+})
 vim.cmd [[ autocmd cmds FileType gitcommit setlocal spell ]]
 
 -- Save last session when exiting using startify

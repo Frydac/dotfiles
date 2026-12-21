@@ -269,6 +269,7 @@ local function setup_colorscheme_switching()
     vim.api.nvim_create_autocmd("User", {
         pattern = "LazyDone",
         once = true,
+        nested = true, -- Allow ColorScheme handlers to run during startup.
         callback = function()
             if vim.o.background == "light" then
                 use_cyberdream()

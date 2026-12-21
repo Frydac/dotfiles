@@ -15,8 +15,13 @@ function M.start(capabilities)
     end
 
     local jdtls = require("jdtls")
+    -- Prefer a manually pinned snapshot build; fall back to Mason's jdtls.
     local version = "1.64.0-202611091900"
     local server = vim.fn.stdpath("data") .. "/jdtls/" .. version .. "/bin/jdtls"
+    if vim.fn.executable(server) ~= 1 then
+        version = "mason"
+        server = vim.fn.stdpath("data") .. "/mason/bin/jdtls"
+    end
     local cache = vim.fn.stdpath("cache") .. "/jdtls/" .. version .. "/" .. vim.fn.sha256(root):sub(1, 16)
     if vim.fn.executable(server) ~= 1 then
         vim.notify("Missing JDT LS: " .. server, vim.log.levels.ERROR)
